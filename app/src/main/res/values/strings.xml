@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notion</string>
+    <string name="title">Notion no navegador</string>
+    <string name="description">Este app abre o Notion no seu navegador padrão do Android — sem WebView. Se você já está conectado no navegador, suas páginas abrirão direto.</string>
+    <string name="open_button">Abrir Notion no navegador</string>
+    <string name="open_with">Abrir Notion com</string>
+    <string name="no_browser_found">Nenhum navegador encontrado neste aparelho. Instale um navegador (ex.: Chrome ou Firefox) e tente novamente.</string>
+</resources>

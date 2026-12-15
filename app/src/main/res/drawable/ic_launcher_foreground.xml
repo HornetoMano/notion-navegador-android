@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "N" geometrico (referencia ao logo do Notion) dentro da area segura do icone adaptativo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#111111"
+        android:pathData="M34,28 h10 v52 h-10 z M64,28 h10 v52 h-10 z M44,28 L54,28 L74,80 L64,80 Z" />
+</vector>
