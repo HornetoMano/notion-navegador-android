@@ -1,33 +1,38 @@
-# Notion — atalho para o navegador padrão
+# Notion — app em tela cheia
 
-App Android mínimo (Java, só framework, **sem WebView** e sem dependências)
-cujo ícone abre o [Notion](https://www.notion.so) no **navegador padrão do
-Android** — ou seja, o navegador que você configurou em
-*Configurações → Apps → Apps padrão → Navegador* (Chrome, Firefox etc.).
+App Android mínimo (Java, só framework, sem dependências) que abre o
+[Notion](https://app.notion.com) **dentro do próprio app, em tela cheia** —
+sem abrir aba no navegador.
 
 ## Como funciona
 
-1. Ao tocar no ícone, `MainActivity` descobre qual é o navegador padrão
-   resolvendo um endereço genérico `https://example.com/` (a API pública
-   não expõe diretamente o pacote do navegador padrão; usar um endereço
-   genérico evita confundir outro app — ex.: o app oficial do Notion —
-   com navegador). Se nenhum padrão estiver definido, o seletor do
-   sistema é exibido normalmente.
-2. Dispara `ACTION_VIEW` para `https://www.notion.so/` com
-   `setPackage()` apontando para esse navegador. Isso garante que:
-   - abre no navegador padrão, mesmo se o app do Notion estiver instalado;
-   - usa o login/sessão que o navegador já tem (nada de login dentro do app).
-3. A Activity se encerra em seguida (comportamento de atalho): o botão
-   Voltar a partir do navegador volta à tela inicial, e não para este app.
-4. Se nenhum navegador puder ser aberto, aparece uma tela simples com um
-   botão para tentar de novo / escolher um app, em vez do app fechar sozinho.
+1. Ao tocar no ícone, `MainActivity` carrega `https://app.notion.com/`
+   num WebView do sistema em modo imersivo (barras de status/navegação
+   ocultas; reaparecem ao deslizar da borda da tela).
+2. JavaScript, DOM storage e cookies estão ativos: o login fica salvo
+   **nos dados do WebView deste app** (separado do navegador). Na primeira
+   abertura, faça login dentro do app.
+3. Links `http(s)` e `window.open()` ficam no mesmo WebView (nada de aba
+   nova); esquemas como `mailto:`/`tel:` vão para o app correspondente.
+4. Botão **Voltar** navega no histórico do WebView e sai do app na raiz.
+   Uploads de arquivos, downloads (pasta Downloads) e barra de progresso
+   de carregamento estão incluídos; falha de rede mostra uma tela com
+   **Tentar novamente** em vez de uma página de erro crua.
+5. O user-agent padrão do WebView é normalizado (`normalizeUserAgent`):
+   remove o marcador `; wv)` e eleva o major do Chrome para 140 quando
+   ele é ≤ 129 — o script inline do `app.notion.com` redireciona
+   Chrome ≤ 129 para `/unsupported-browser.html` (“Your browser is not
+   compatible”), o que acontecia com provedores de WebView antigos
+   (ex.: Chrome 123 no `/e/OS`).
 
-Sem WebView: nenhuma dependência, nenhuma permissão `INTERNET` — quem
-renderiza a página e usa a rede é o navegador.
+Para abrir outra URL inicial, troque a constante `NOTION_URL` em
+`app/src/main/java/br/felipe/notionbrowser/MainActivity.java`.
 
-Para abrir uma página específica, troque a constante
-`NOTION_URL` em `app/src/main/java/br/felipe/notionbrowser/MainActivity.java`
-(ex.: `https://www.notion.so/login`).
+> Observações: é preciso um provedor de WebView/Chromium no aparelho
+> (Android System WebView, Trichrome ou Chromium — presente na maioria
+> das ROMs, incluindo `/e/OS`). Login com conta Google pode ser bloqueado
+> pelo Google dentro de WebViews; nesse caso use o login por e-mail/
+> link mágico do próprio Notion.
 
 ## Requisitos
 
@@ -55,6 +60,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Estrutura
 
-- `MainActivity.java` — lógica do atalho (intenção para o navegador padrão)
-- `AndroidManifest.xml` — Activity do launcher + `<queries>` para enxergar navegadores no Android 11+
-- `res/` — layout mínimo de fallback, tema do framework e ícone adaptativo ("N")
+- `MainActivity.java` — WebView em tela cheia (`app.notion.com`), imersivo, uploads/downloads, tratamento de erro
+- `AndroidManifest.xml` — Activity do launcher em tela cheia (`configChanges` + `adjustResize`), permissões `INTERNET`/`ACCESS_NETWORK_STATE`
+- `res/` — layout (WebView + progresso + erro), tema do framework e ícone adaptativo ("N")

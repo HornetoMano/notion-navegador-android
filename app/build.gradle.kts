@@ -12,8 +12,8 @@ android {
         // antes do Android 8 o icone vem dos PNGs em mipmap-*/ (fallback).
         minSdk = 21
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     buildTypes {
@@ -32,5 +32,5 @@ android {
     }
 }
 
-// Sem dependências (sem AndroidX, sem WebView): apenas o framework do Android.
+// Sem dependências AndroidX: apenas o framework do Android (WebView do sistema).
 dependencies {}
