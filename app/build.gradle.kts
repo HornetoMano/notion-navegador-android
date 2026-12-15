@@ -8,10 +8,12 @@ android {
 
     defaultConfig {
         applicationId = "br.felipe.notionbrowser"
-        minSdk = 26
+        // API 21 (Android 5.0): o codigo so usa APIs do framework bem antigas;
+        // antes do Android 8 o icone vem dos PNGs em mipmap-*/ (fallback).
+        minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {

@@ -31,8 +31,10 @@ Para abrir uma página específica, troque a constante
 
 ## Requisitos
 
-- Android SDK 34 (`compileSdk`/`targetSdk` 34), JDK 17, Gradle 8.9 (wrapper incluso)
-- `minSdk` 26 (Android 8.0+)
+- Android SDK 34 (`compileSdk`/`targetSdk` 34), JDK 17+, Gradle 8.9 (wrapper incluso)
+- `minSdk` 21 (Android 5.0+); o ícone adaptativo é usado no Android 8+ e
+  ícones PNG (`mipmap-mdpi` a `mipmap-xxxhdpi`) fazem o fallback nas
+  versões anteriores
 
 ## Build
 
