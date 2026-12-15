@@ -8,12 +8,21 @@
 
       O bloco <queries> libera a visibilidade de apps de navegador no
       Android 11+ (package visibility), para encontrar o navegador padrao.
+
+      Cada <intent> pode ter no maximo um <data> com esquema (scheme):
+      dois esquemas no mesmo intent fazem o parser do Android rejeitar
+      a instalacao com INSTALL_PARSE_FAILED_MANIFEST_MALFORMED, entao
+      http e https ficam em intents separados.
     -->
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="http" />
         </intent>
     </queries>
